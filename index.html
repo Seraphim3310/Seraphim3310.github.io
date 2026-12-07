@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Филин — детский центр</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">🦉 ФИЛИН</a>
+    <nav>
+      <a href="about.html">О центре</a>
+      <a href="programs.html">Программы</a>
+      <a href="teachers.html">Педагоги</a>
+      <a href="events.html">Мероприятия</a>
+      <a href="news.html">Новости</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <a class="btn small" href="account.html">Личный кабинет</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <small>ДЕТСКИЙ ЦЕНТР РАЗВИТИЯ</small>
+          <h1>Развиваем таланты с любовью</h1>
+          <p>Помогаем детям учиться, творить и открывать мир</p>
+          <a class="btn" href="programs.html">Выбрать программу</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="programs">
+    <div class="wrap">
+      <h2 class="heading">Наши направления</h2>
+      <div class="programs">
+        <a href="program-detail.html" class="program" style="text-decoration:none;color:inherit;">
+          <div class="image-slot"><img src="images/english.jpg" alt="Дети изучают английский язык с педагогом"></div>
+          <h3>Английский</h3>
+        </a>
+        <a href="program-detail.html" class="program" style="text-decoration:none;color:inherit;">
+          <div class="image-slot"><img src="images/robotics.jpg" alt="Дети собирают учебного робота"></div>
+          <h3>Робототехника</h3>
+        </a>
+        <a href="program-detail.html" class="program" style="text-decoration:none;color:inherit;">
+          <div class="image-slot"><img src="images/creativity.jpg" alt="Дети занимаются рисованием и творчеством"></div>
+          <h3>Творчество</h3>
+        </a>
+        <a href="program-detail.html" class="program" style="text-decoration:none;color:inherit;">
+          <div class="image-slot"><img src="images/school.jpg" alt="Дети занимаются подготовкой к школе"></div>
+          <h3>Подготовка к школе</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="heading">Почему выбирают нас</h2>
+      <div class="why">
+        <div class="photo">🧒🏻👧🏼</div>
+        <div class="copy">
+          <h3>Наши преимущества</h3>
+          <ul>
+            <li>Малые группы</li>
+            <li>Опытные педагоги</li>
+            <li>Безопасность и забота</li>
+          </ul>
+          <a class="btn" href="about.html">Подробнее о центре</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="wrap">
+      <h2 class="heading">Ближайшие мероприятия</h2>
+      <div class="events">
+        <article class="event">
+          <div class="pic">🎈</div>
+          <h3>День открытых дверей</h3>
+          <a class="btn" href="event-detail.html">Подробнее</a>
+        </article>
+        <article class="event">
+          <div class="pic">🧸</div>
+          <h3>Мастер-класс по лепке</h3>
+          <a class="btn" href="event-detail.html">Подробнее</a>
+        </article>
+        <article class="event">
+          <div class="pic">🤖</div>
+          <h3>Открытый урок роботов</h3>
+          <a class="btn" href="event-detail.html">Подробнее</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="formarea" id="signup">
+    <div class="wrap formbox">
+      <h2>Запишитесь на пробное занятие</h2>
+      <p class="sub">(форма обратной связи)</p>
+      <form id="lead">
+        <div class="fields">
+          <input required placeholder="Ваше имя">
+          <input required type="tel" placeholder="Телефон">
+          <select required>
+            <option value="">Выбрать программу</option>
+            <option>Робототехника</option>
+            <option>Английский</option>
+            <option>Творчество</option>
+            <option>Подготовка к школе</option>
+          </select>
+          <button class="btn">Отправить</button>
+        </div>
+        <div id="notice" class="notice">Спасибо! Заявка заполнена.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap foot">
+    <div><b>Контакты</b>Адрес, телефон</div>
+    <div><b>Часы работы</b>Пн–Сб: 09:00–20:00</div>
+    <div><b>Соцсети</b>VK · Telegram</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('lead').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('notice').style.display = 'block';
+});
+</script>
+</body>
+</html>

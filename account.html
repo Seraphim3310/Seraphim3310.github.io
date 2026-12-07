@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Личный кабинет — Филин</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">🦉 ФИЛИН</a>
+    <nav>
+      <a href="about.html">О центре</a><a href="programs.html">Программы</a>
+      <a href="teachers.html">Педагоги</a><a href="events.html">Мероприятия</a>
+      <a href="news.html">Новости</a><a href="contacts.html">Контакты</a>
+    </nav>
+    <a class="btn small" href="account.html">Личный кабинет</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap breadcrumbs"><a href="index.html">Главная</a> / Личный кабинет</div>
+  <div class="wrap page-head">
+    <h1>Личный кабинет</h1>
+    <p>Зарегистрируйтесь или войдите, чтобы пользоваться личным кабинетом детского центра «Филин».</p>
+  </div>
+
+  <section class="account-section">
+    <div class="wrap account-wrap">
+      <div class="account-panel" id="auth-panel">
+        <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+          <button class="auth-tab active" id="show-login" type="button" role="tab" aria-selected="true">Авторизация</button>
+          <button class="auth-tab" id="show-register" type="button" role="tab" aria-selected="false">Регистрация</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <h2>С возвращением!</h2>
+          <p class="form-hint">Введите данные, указанные при регистрации.</p>
+          <label for="login-email">Электронная почта</label>
+          <input id="login-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required>
+          <button class="btn auth-submit" type="submit">Войти в кабинет</button>
+        </form>
+
+        <form id="register-form" class="auth-form" hidden>
+          <h2>Создать аккаунт</h2>
+          <p class="form-hint">Заполните форму для регистрации.</p>
+          <label for="register-name">Ваше имя</label>
+          <input id="register-name" type="text" autocomplete="name" placeholder="Например, Анна" minlength="2" required>
+          <label for="register-email">Электронная почта</label>
+          <input id="register-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="register-password">Пароль</label>
+          <input id="register-password" type="password" autocomplete="new-password" placeholder="Не менее 8 символов" minlength="8" required>
+          <label for="register-confirm">Повторите пароль</label>
+          <input id="register-confirm" type="password" autocomplete="new-password" placeholder="Повторите пароль" minlength="8" required>
+          <button class="btn auth-submit" type="submit">Зарегистрироваться</button>
+        </form>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+        <p class="security-note">Демо-версия: данные аккаунта хранятся в этом браузере на этом устройстве. Для реального сайта с защищённым входом и доступом с разных устройств понадобится сервер и база данных.</p>
+      </div>
+
+      <div class="account-dashboard" id="dashboard" hidden>
+        <aside class="account-sidebar">
+          <div class="sidebar-user">
+            <div class="account-avatar">Ф</div>
+            <div><strong id="sidebar-name"></strong><small>Семейный аккаунт</small></div>
+          </div>
+          <button class="side-link active" data-view="overview">⌂ <span>Обзор</span></button>
+          <button class="side-link" data-view="schedule">▦ <span>Расписание</span></button>
+          <button class="side-link" data-view="payments">₽ <span>Оплата</span></button>
+          <button class="side-link" data-view="profile">♙ <span>Мой профиль</span></button>
+          <button class="side-logout" id="logout" type="button">↪ Выйти из аккаунта</button>
+        </aside>
+        <div class="account-main">
+          <div class="account-topline"><div><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h2 id="view-title">Добро пожаловать, <span id="profile-name"></span>!</h2></div><div class="top-avatar">Ф</div></div>
+          <section class="dashboard-view" id="view-overview">
+            <div class="welcome-card"><div><span class="welcome-label">ДЕТСКИЙ ЦЕНТР «ФИЛИН»</span><h3>Растём и учимся вместе 🌱</h3><p>Здесь собрана вся важная информация о занятиях вашего ребёнка.</p></div><div class="welcome-owl">🦉</div></div>
+            <div class="stat-grid">
+              <article class="stat-card"><span class="stat-icon mint">▦</span><small>Занятий в этом месяце</small><strong>8</strong><em>2 уже посещено</em></article>
+              <article class="stat-card"><span class="stat-icon peach">◷</span><small>Ближайшее занятие</small><strong>Завтра</strong><em>Английский · 17:00</em></article>
+              <article class="stat-card"><span class="stat-icon lilac">₽</span><small>Баланс занятий</small><strong>4 <small>занятия</small></strong><em class="positive">Абонемент активен</em></article>
+            </div>
+            <div class="dashboard-columns">
+              <div class="dash-card"><div class="dash-card-head"><div><h3>Ближайшие занятия</h3><p>Ваш план на эту неделю</p></div><button class="text-action" data-go="schedule">Все занятия →</button></div>
+                <div class="lesson-row"><div class="date-tile"><b>07</b><span>ДЕК</span></div><div class="lesson-info"><b>Английский для детей</b><span>17:00 – 17:45 · Кабинет 2</span></div><span class="lesson-dot"></span></div>
+                <div class="lesson-row"><div class="date-tile peach-tile"><b>09</b><span>ДЕК</span></div><div class="lesson-info"><b>Творческая мастерская</b><span>16:00 – 17:00 · Кабинет 1</span></div><span class="lesson-dot orange-dot"></span></div>
+                <div class="lesson-row"><div class="date-tile lilac-tile"><b>12</b><span>ДЕК</span></div><div class="lesson-info"><b>Робототехника</b><span>18:00 – 19:00 · Лаборатория</span></div><span class="lesson-dot purple-dot"></span></div>
+              </div>
+              <div class="dash-card notice-card"><div class="notice-symbol">✦</div><h3>Новости центра</h3><b>Зимняя мастерская</b><p>Готовимся к праздникам! Запись на творческий мастер-класс уже открыта.</p><a href="events.html">Посмотреть мероприятия →</a></div>
+            </div>
+          </section>
+          <section class="dashboard-view" id="view-schedule" hidden>
+            <div class="section-intro"><h3>Расписание занятий</h3><p>Предстоящие встречи и занятия</p></div>
+            <div class="dash-card"><div class="lesson-row"><div class="date-tile"><b>07</b><span>ДЕК</span></div><div class="lesson-info"><b>Английский для детей</b><span>Завтра · 17:00–17:45 · Кабинет 2</span></div><span class="status-pill">Запланировано</span></div><div class="lesson-row"><div class="date-tile peach-tile"><b>09</b><span>ДЕК</span></div><div class="lesson-info"><b>Творческая мастерская</b><span>Среда · 16:00–17:00 · Кабинет 1</span></div><span class="status-pill">Запланировано</span></div><div class="lesson-row"><div class="date-tile lilac-tile"><b>12</b><span>ДЕК</span></div><div class="lesson-info"><b>Робототехника</b><span>Суббота · 18:00–19:00 · Лаборатория</span></div><span class="status-pill">Запланировано</span></div></div>
+          </section>
+          <section class="dashboard-view" id="view-payments" hidden><div class="section-intro"><h3>Оплата и абонемент</h3><p>Информация о ваших занятиях</p></div><div class="payment-highlight"><span>ТЕКУЩИЙ АБОНЕМЕНТ</span><h3>4 занятия осталось</h3><p>Абонемент «Стандарт» · действует до 31 декабря</p><div class="progress-track"><i></i></div><small>Использовано 4 из 8 занятий</small></div><div class="dash-card payment-history"><h3>История платежей</h3><div class="payment-row"><div><b>Абонемент «Стандарт»</b><span>01 декабря 2026</span></div><strong>4 800 ₽</strong><em>Оплачено</em></div></div></section>
+          <section class="dashboard-view" id="view-profile" hidden><div class="section-intro"><h3>Мой профиль</h3><p>Данные вашего аккаунта</p></div><div class="dash-card profile-card"><div class="profile-large">Ф</div><div><h3 id="profile-name-secondary"></h3><p>Родитель · аккаунт центра «Филин»</p></div><div class="profile-field"><span>Электронная почта</span><b id="profile-email"></b></div><div class="profile-field"><span>Дата регистрации</span><b id="profile-date"></b></div></div></section>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Контакты</b>Адрес, телефон</div>
+    <div><b>Часы работы</b>Пн–Сб: 09:00–20:00</div>
+    <div><b>Соцсети</b>VK · Telegram</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const USERS_KEY = 'filin_users_v1';
+  const SESSION_KEY = 'filin_session_v1';
+  const $ = id => document.getElementById(id);
+  const authPanel = $('auth-panel');
+  const dashboard = $('dashboard');
+  const message = $('auth-message');
+
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function showMessage(text, type = 'error') {
+    message.textContent = text;
+    message.className = 'auth-message ' + type;
+    message.hidden = false;
+  }
+  function clearMessage() {
+    message.textContent = '';
+    message.className = 'auth-message';
+    message.hidden = true;
+  }
+  function switchTab(tab) {
+    clearMessage();
+    const isLogin = tab === 'login';
+    $('login-form').hidden = !isLogin;
+    $('register-form').hidden = isLogin;
+    $('show-login').classList.toggle('active', isLogin);
+    $('show-register').classList.toggle('active', !isLogin);
+    $('show-login').setAttribute('aria-selected', String(isLogin));
+    $('show-register').setAttribute('aria-selected', String(!isLogin));
+  }
+  function randomSalt() {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function hashPassword(password, salt) {
+    if (!window.crypto || !crypto.subtle) {
+      throw new Error('В этом браузере недоступно безопасное хеширование. Откройте страницу в современном браузере через localhost или HTTPS.');
+    }
+    const data = new TextEncoder().encode(salt + password);
+    const digest = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function showView(view) {
+    document.querySelectorAll('.dashboard-view').forEach(panel => panel.hidden = panel.id !== 'view-' + view);
+    document.querySelectorAll('.side-link').forEach(button => button.classList.toggle('active', button.dataset.view === view));
+    const titles = { overview: 'Добро пожаловать,', schedule: 'Расписание занятий', payments: 'Оплата и абонемент', profile: 'Мой профиль' };
+    $('view-title').innerHTML = view === 'overview' ? 'Добро пожаловать, <span id="profile-name"></span>!' : titles[view];
+    if (view === 'overview') $('profile-name').textContent = currentUserName;
+  }
+  let currentUserName = '';
+  function openDashboard(user) {
+    currentUserName = user.name;
+    authPanel.hidden = true;
+    dashboard.hidden = false;
+    $('profile-name').textContent = user.name;
+    $('profile-email').textContent = user.email;
+    $('profile-date').textContent = new Date(user.createdAt).toLocaleDateString('ru-RU');
+    $('sidebar-name').textContent = user.name;
+    $('profile-name-secondary').textContent = user.name;
+    document.querySelectorAll('.side-link').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+    document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => showView(button.dataset.go)));
+    showView('overview');
+  }
+  function restoreSession() {
+    const email = sessionStorage.getItem(SESSION_KEY);
+    if (!email) return;
+    const user = getUsers().find(item => item.email === email);
+    if (user) openDashboard(user);
+    else sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  $('show-login').addEventListener('click', () => switchTab('login'));
+  $('show-register').addEventListener('click', () => switchTab('register'));
+
+  $('register-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    clearMessage();
+    const name = $('register-name').value.trim();
+    const email = $('register-email').value.trim().toLowerCase();
+    const password = $('register-password').value;
+    const confirm = $('register-confirm').value;
+
+    if (name.length < 2) return showMessage('Имя должно содержать не менее двух символов.');
+    if (password.length < 8) return showMessage('Пароль должен содержать не менее 8 символов.');
+    if (password !== confirm) return showMessage('Пароли не совпадают.');
+    const users = getUsers();
+    if (users.some(user => user.email === email)) return showMessage('Аккаунт с такой почтой уже существует. Войдите в него.');
+
+    try {
+      const salt = randomSalt();
+      const passwordHash = await hashPassword(password, salt);
+      const user = { name, email, salt, passwordHash, createdAt: new Date().toISOString() };
+      users.push(user);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      sessionStorage.setItem(SESSION_KEY, email);
+      $('register-form').reset();
+      openDashboard(user);
+    } catch (error) {
+      showMessage(error.message || 'Не удалось создать аккаунт. Попробуйте ещё раз.');
+    }
+  });
+
+  $('login-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    clearMessage();
+    const email = $('login-email').value.trim().toLowerCase();
+    const password = $('login-password').value;
+    const user = getUsers().find(item => item.email === email);
+    if (!user) return showMessage('Аккаунт не найден. Проверьте почту или зарегистрируйтесь.');
+    try {
+      const enteredHash = await hashPassword(password, user.salt);
+      if (enteredHash !== user.passwordHash) return showMessage('Неверный пароль. Попробуйте ещё раз.');
+      sessionStorage.setItem(SESSION_KEY, email);
+      $('login-form').reset();
+      openDashboard(user);
+    } catch (error) {
+      showMessage(error.message || 'Не удалось выполнить вход.');
+    }
+  });
+
+  $('logout').addEventListener('click', () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    dashboard.hidden = true;
+    authPanel.hidden = false;
+    $('login-form').reset();
+    switchTab('login');
+    showMessage('Вы вышли из аккаунта.', 'success');
+  });
+
+  restoreSession();
+})();
+</script>
+</body>
+</html>
